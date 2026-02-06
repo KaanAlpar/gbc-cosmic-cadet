@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bmrdngp1shdcj"]
+
+[ext_resource type="Texture2D" uid="uid://blkiyiyqc4dl8" path="res://assets/textures/player/player-idle.png" id="1_46lwt"]
+[ext_resource type="Script" uid="uid://bg10bwsqm110o" path="res://levels/level.gd" id="1_x25rp"]
+
+[node name="TestLevel" type="Node2D" unique_id=230457914]
+script = ExtResource("1_x25rp")
+
+[node name="PlayerIdle" type="Sprite2D" parent="." unique_id=1301669878]
+position = Vector2(128, 44)
+texture = ExtResource("1_46lwt")
