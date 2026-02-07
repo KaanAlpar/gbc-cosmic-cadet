@@ -3,8 +3,16 @@
 [ext_resource type="Script" uid="uid://bg10bwsqm110o" path="res://levels/level.gd" id="1_x25rp"]
 [ext_resource type="PackedScene" uid="uid://cjfrtsk4vmto6" path="res://player/player.tscn" id="2_x25rp"]
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_x25rp"]
+
 [node name="TestLevel" type="Node2D" unique_id=230457914]
 script = ExtResource("1_x25rp")
 
 [node name="Player" parent="." unique_id=1836243147 instance=ExtResource("2_x25rp")]
-position = Vector2(203, 131)
+position = Vector2(203, 38)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1603099496]
+position = Vector2(202, 219)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=2065574116]
+shape = SubResource("WorldBoundaryShape2D_x25rp")
