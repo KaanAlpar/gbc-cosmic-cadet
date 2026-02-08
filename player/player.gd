@@ -8,6 +8,8 @@ var slow_down_delta := 10.0
 var is_facing_left := false
 
 var jump_velocity := -300.0
+var double_jump_velocity := -250.0
+var can_double_jump := true
 
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
@@ -15,7 +17,10 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("jump"):
 		if is_on_floor():
-			velocity.y = jump_velocity
+			jump(jump_velocity)
+		elif can_double_jump:
+			jump(double_jump_velocity)
+			can_double_jump = false
 	
 	var direction := Input.get_axis("move_left", "move_right")
 	
@@ -27,6 +32,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, slow_down_delta)
 	
 	move_and_slide()
+	
+	if is_on_floor() && !can_double_jump:
+		can_double_jump = true
 	
 	if is_moving:
 		is_facing_left = direction < 0.0
@@ -42,3 +50,6 @@ func _physics_process(delta: float) -> void:
 			animation_player.play("jump")
 		elif velocity.y > 0.0:
 			animation_player.play("fall")
+
+func jump(force: float) -> void:
+	velocity.y = force
