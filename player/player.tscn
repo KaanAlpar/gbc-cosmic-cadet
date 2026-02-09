@@ -280,3 +280,8 @@ hframes = 6
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1993894514]
 position = Vector2(0, -14.5)
 shape = SubResource("RectangleShape2D_qjkh3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1298146448]
+limit_left = -112
+limit_right = 623
+limit_bottom = 230
