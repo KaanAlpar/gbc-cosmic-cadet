@@ -11,8 +11,6 @@ var jump_velocity := -300.0
 var double_jump_velocity := -250.0
 var can_double_jump := true
 
-var dust_effect_scene: PackedScene = preload("res://fx/dust_effect.tscn")
-
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
 		velocity += get_gravity() * delta
@@ -38,9 +36,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if !was_on_floor && is_on_floor():
-		var dust_effect = dust_effect_scene.instantiate()
-		dust_effect.global_position = global_position
-		get_tree().current_scene.add_child(dust_effect)
+		Instancer.instance_scene_to_level(Instancer.dust_effect_scene, global_position)
 	
 	if is_on_floor() && !can_double_jump:
 		can_double_jump = true
