@@ -286,6 +286,10 @@ script = ExtResource("1_oul6g")
 libraries/ = SubResource("AnimationLibrary_yw30f")
 autoplay = &"idle"
 
+[node name="ShootCooldown" type="Timer" parent="." unique_id=1258875802]
+wait_time = 0.2
+one_shot = true
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1407609372]
 position = Vector2(0, -19)
 texture = ExtResource("2_rkbax")
@@ -305,3 +309,5 @@ position = Vector2(21, -17)
 
 [node name="MuzzleLeft" type="Marker2D" parent="." unique_id=1308524580]
 position = Vector2(-21, -17)
+
+[connection signal="timeout" from="ShootCooldown" to="." method="_on_shoot_cooldown_timeout"]

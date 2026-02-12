@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var muzzle_right: Marker2D = $MuzzleRight
 @onready var muzzle_left: Marker2D = $MuzzleLeft
+@onready var shoot_cooldown: Timer = $ShootCooldown
 
 var speed := 100.0
 var slow_down_delta := 10.0
@@ -14,11 +15,12 @@ var double_jump_velocity := -250.0
 var can_double_jump := true
 
 var is_shooting := false
+var can_shoot := true
 var laser_speed := 300.0
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
-		if !is_shooting && is_on_floor():
+		if !is_shooting && is_on_floor() && can_shoot:
 			is_shooting = true
 			animation_player.play("shoot")
 
@@ -34,6 +36,9 @@ func _physics_process(delta: float) -> void:
 			can_double_jump = false
 	
 	var direction := Input.get_axis("move_left", "move_right")
+	
+	if is_shooting:
+		direction = 0.0
 	
 	var is_moving := (direction < 0.0) || (direction > 0.0)
 	
@@ -73,7 +78,22 @@ func jump(force: float) -> void:
 	is_shooting = false
 
 func shoot() -> void:
-	var laser = Instancer.instance_scene_to_level(Instancer.laser_scene, muzzle_right.global_position)
-	laser.launch(Vector2.RIGHT, laser_speed)
+	var muzzle_pos = muzzle_left.global_position if is_facing_left else muzzle_right.global_position
 	
-	is_shooting = false
+	var laser = Instancer.instance_scene_to_level(Instancer.laser_scene, muzzle_pos)
+	
+	var laser_dir = Vector2.LEFT if is_facing_left else Vector2.RIGHT
+	
+	laser.launch(laser_dir, laser_speed)
+	
+	can_shoot = false
+	is_shooting = Input.is_action_pressed("shoot")
+	shoot_cooldown.start()
+
+func _on_shoot_cooldown_timeout() -> void:
+	can_shoot = true
+	
+	if is_shooting && Input.is_action_pressed("shoot"):
+		shoot()
+	else:
+		is_shooting = false
