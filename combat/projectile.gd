@@ -7,7 +7,7 @@ var direction := Vector2.ZERO
 var delete_time := 3.0
 
 func _ready() -> void:
-	launch(Vector2(-1.0, 0.0), 50.0)
+	pass
 
 func _physics_process(_delta: float) -> void:
 	velocity = direction * speed

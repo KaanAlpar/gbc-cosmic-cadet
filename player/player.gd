@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var muzzle_right: Marker2D = $MuzzleRight
+@onready var muzzle_left: Marker2D = $MuzzleLeft
 
 var speed := 100.0
 var slow_down_delta := 10.0
@@ -10,6 +12,15 @@ var is_facing_left := false
 var jump_velocity := -300.0
 var double_jump_velocity := -250.0
 var can_double_jump := true
+
+var is_shooting := false
+var laser_speed := 300.0
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("shoot"):
+		if !is_shooting && is_on_floor():
+			is_shooting = true
+			animation_player.play("shoot")
 
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
@@ -45,16 +56,24 @@ func _physics_process(delta: float) -> void:
 		is_facing_left = direction < 0.0
 		sprite_2d.flip_h = is_facing_left
 	
-	if is_on_floor():
-		if is_moving:
-			animation_player.play("run")
+	if !is_shooting:
+		if is_on_floor():
+			if is_moving:
+				animation_player.play("run")
+			else:
+				animation_player.play("idle")
 		else:
-			animation_player.play("idle")
-	else:
-		if velocity.y < 0.0:
-			animation_player.play("jump")
-		elif velocity.y > 0.0:
-			animation_player.play("fall")
+			if velocity.y < 0.0:
+				animation_player.play("jump")
+			elif velocity.y > 0.0:
+				animation_player.play("fall")
 
 func jump(force: float) -> void:
 	velocity.y = force
+	is_shooting = false
+
+func shoot() -> void:
+	var laser = Instancer.instance_scene_to_level(Instancer.laser_scene, muzzle_right.global_position)
+	laser.launch(Vector2.RIGHT, laser_speed)
+	
+	is_shooting = false

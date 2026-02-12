@@ -251,6 +251,20 @@ tracks/2/keys = {
 "update": 1,
 "values": [0, 1, 2]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yw30f"]
 _data = {
@@ -285,3 +299,9 @@ shape = SubResource("RectangleShape2D_qjkh3")
 limit_left = -112
 limit_right = 623
 limit_bottom = 230
+
+[node name="MuzzleRight" type="Marker2D" parent="." unique_id=201787805]
+position = Vector2(21, -17)
+
+[node name="MuzzleLeft" type="Marker2D" parent="." unique_id=1308524580]
+position = Vector2(-21, -17)
