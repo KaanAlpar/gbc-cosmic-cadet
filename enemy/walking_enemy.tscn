@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://ck3x24mg031wv"]
+
+[ext_resource type="Script" uid="uid://dietb6ntx83fs" path="res://enemy/walking_enemy.gd" id="1_tpkq3"]
+[ext_resource type="Texture2D" uid="uid://parqnwthxe7r" path="res://assets/textures/enemies/crab/crab-walk.png" id="2_0nuve"]
+
+[sub_resource type="Animation" id="Animation_0nuve"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_0nuve")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_c32nf"]
+resource_name = "walk"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_0nuve")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7fl6j"]
+_data = {
+&"RESET": SubResource("Animation_0nuve"),
+&"walk": SubResource("Animation_c32nf")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0nuve"]
+size = Vector2(24, 20)
+
+[node name="WalkingEnemy" type="CharacterBody2D" unique_id=2070644358]
+script = ExtResource("1_tpkq3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=583830932]
+libraries/ = SubResource("AnimationLibrary_7fl6j")
+autoplay = &"walk"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=446526229]
+position = Vector2(0, -16)
+texture = ExtResource("2_0nuve")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2075363550]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_0nuve")

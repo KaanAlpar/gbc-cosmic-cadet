@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bg10bwsqm110o" path="res://levels/level.gd" id="1_x25rp"]
 [ext_resource type="TileSet" uid="uid://c30h34dcufa4b" path="res://levels/tileset.tres" id="2_gmgay"]
 [ext_resource type="PackedScene" uid="uid://cjfrtsk4vmto6" path="res://player/player.tscn" id="2_x25rp"]
+[ext_resource type="PackedScene" uid="uid://ck3x24mg031wv" path="res://enemy/walking_enemy.tscn" id="4_w7r7j"]
 
 [node name="TestLevel" type="Node2D" unique_id=230457914]
 script = ExtResource("1_x25rp")
@@ -19,3 +20,6 @@ metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1836243147 instance=ExtResource("2_x25rp")]
 position = Vector2(205, 183)
+
+[node name="WalkingEnemy" parent="." unique_id=2070644358 instance=ExtResource("4_w7r7j")]
+position = Vector2(270, 123)
