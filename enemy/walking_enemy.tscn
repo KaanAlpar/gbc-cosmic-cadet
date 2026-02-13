@@ -108,3 +108,19 @@ hframes = 6
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2075363550]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_0nuve")
+
+[node name="RightRayDown" type="RayCast2D" parent="." unique_id=845797266]
+position = Vector2(15, -10)
+target_position = Vector2(0, 15)
+
+[node name="LeftRayDown" type="RayCast2D" parent="." unique_id=731128110]
+position = Vector2(-15, -10)
+target_position = Vector2(0, 15)
+
+[node name="RightRay" type="RayCast2D" parent="." unique_id=867794687]
+position = Vector2(0, -10)
+target_position = Vector2(20, 0)
+
+[node name="LeftRay" type="RayCast2D" parent="." unique_id=111688515]
+position = Vector2(0, -10)
+target_position = Vector2(-20, 0)
