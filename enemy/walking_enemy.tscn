@@ -94,6 +94,7 @@ _data = {
 size = Vector2(24, 20)
 
 [node name="WalkingEnemy" type="CharacterBody2D" unique_id=2070644358]
+collision_layer = 8
 script = ExtResource("1_tpkq3")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=583830932]
