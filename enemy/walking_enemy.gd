@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var left_ray_down: RayCast2D = $LeftRayDown
 @onready var right_ray: RayCast2D = $RightRay
 @onready var left_ray: RayCast2D = $LeftRay
+@onready var hit_box: HitBox = $HitBox
 
 var speed := 30.0
 var direction := -1.0

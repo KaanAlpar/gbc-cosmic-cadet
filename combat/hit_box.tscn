@@ -5,4 +5,9 @@
 [node name="HitBox" type="Area2D" unique_id=1226694863]
 script = ExtResource("1_5rit1")
 
+[node name="InvincibilityTimer" type="Timer" parent="." unique_id=490781668]
+one_shot = true
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1893963426]
+
+[connection signal="timeout" from="InvincibilityTimer" to="." method="_on_invincibility_timer_timeout"]

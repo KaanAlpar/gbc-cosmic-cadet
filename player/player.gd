@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var muzzle_right: Marker2D = $MuzzleRight
 @onready var muzzle_left: Marker2D = $MuzzleLeft
 @onready var shoot_cooldown: Timer = $ShootCooldown
+@onready var hit_box: HitBox = $HitBox
 
 var speed := 100.0
 var slow_down_delta := 10.0
@@ -17,6 +18,7 @@ var can_double_jump := true
 var is_shooting := false
 var can_shoot := true
 var laser_speed := 300.0
+var invincibility_duration := 3.0
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
@@ -101,5 +103,5 @@ func _on_shoot_cooldown_timeout() -> void:
 func _on_hit_box_died() -> void:
 	queue_free()
 
-func _on_hit_box_took_damage(amount: float) -> void:
-	print("Player took damage!")
+func _on_hit_box_took_damage(_amount: float) -> void:
+	hit_box.turn_invincible(invincibility_duration)

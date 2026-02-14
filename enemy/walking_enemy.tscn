@@ -139,7 +139,7 @@ collision_layer = 32
 collision_mask = 128
 max_hp = 30.0
 
-[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=1893963426]
+[node name="CollisionShape2D" parent="HitBox" index="1" unique_id=1893963426]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_7fl6j")
 
