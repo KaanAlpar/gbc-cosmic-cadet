@@ -21,3 +21,9 @@ func launch(dir: Vector2, move_speed: float) -> void:
 		sprite_2d.flip_h = true
 	
 	get_tree().create_timer(delete_time).timeout.connect(queue_free)
+
+func _on_hurt_box_damage_applied() -> void:
+	queue_free()
+
+func _on_hurt_box_body_entered(_body: Node2D) -> void:
+	queue_free()

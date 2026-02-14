@@ -1,4 +1,5 @@
 extends Area2D
+class_name HitBox
 
 signal died
 signal took_damage(amount: float)

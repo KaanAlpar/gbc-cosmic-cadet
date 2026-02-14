@@ -102,4 +102,4 @@ func _on_hit_box_died() -> void:
 	queue_free()
 
 func _on_hit_box_took_damage(amount: float) -> void:
-	pass # Replace with function body.
+	print("Player took damage!")

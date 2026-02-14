@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dietb6ntx83fs" path="res://enemy/walking_enemy.gd" id="1_tpkq3"]
 [ext_resource type="Texture2D" uid="uid://parqnwthxe7r" path="res://assets/textures/enemies/crab/crab-walk.png" id="2_0nuve"]
 [ext_resource type="PackedScene" uid="uid://cakf3jv0hjotb" path="res://combat/hit_box.tscn" id="3_c32nf"]
+[ext_resource type="PackedScene" uid="uid://b8x8t55ni8e3e" path="res://combat/hurt_box.tscn" id="4_7fl6j"]
 
 [sub_resource type="Animation" id="Animation_0nuve"]
 length = 0.001
@@ -97,6 +98,9 @@ size = Vector2(24, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7fl6j"]
 size = Vector2(24, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6df6"]
+size = Vector2(24, 20)
+
 [node name="WalkingEnemy" type="CharacterBody2D" unique_id=2070644358]
 collision_layer = 8
 script = ExtResource("1_tpkq3")
@@ -132,14 +136,23 @@ target_position = Vector2(-20, 0)
 
 [node name="HitBox" parent="." unique_id=1226694863 instance=ExtResource("3_c32nf")]
 collision_layer = 32
-collision_mask = 0
+collision_mask = 128
 max_hp = 30.0
 
 [node name="CollisionShape2D" parent="HitBox" index="0" unique_id=1893963426]
 position = Vector2(0, -10)
 shape = SubResource("RectangleShape2D_7fl6j")
 
+[node name="HurtBox" parent="." unique_id=961741074 instance=ExtResource("4_7fl6j")]
+collision_layer = 64
+collision_mask = 16
+
+[node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=38443320]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_o6df6")
+
 [connection signal="died" from="HitBox" to="." method="_on_hit_box_died"]
 [connection signal="took_damage" from="HitBox" to="." method="_on_hit_box_took_damage"]
 
 [editable path="HitBox"]
+[editable path="HurtBox"]

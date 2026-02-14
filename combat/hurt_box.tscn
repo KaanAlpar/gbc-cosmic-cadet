@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b8x8t55ni8e3e"]
+
+[ext_resource type="Script" uid="uid://df0vot42i3mse" path="res://combat/hurt_box.gd" id="1_pcj4i"]
+
+[node name="HurtBox" type="Area2D" unique_id=961741074]
+script = ExtResource("1_pcj4i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=38443320]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
