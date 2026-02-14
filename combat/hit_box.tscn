@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cakf3jv0hjotb"]
+
+[ext_resource type="Script" uid="uid://00nwha5klx5n" path="res://combat/hit_box.gd" id="1_5rit1"]
+
+[node name="HitBox" type="Area2D" unique_id=1226694863]
+script = ExtResource("1_5rit1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1893963426]

@@ -24,3 +24,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	sprite_2d.flip_h = direction > 0.0
+
+func _on_hit_box_died() -> void:
+	queue_free()
+
+func _on_hit_box_took_damage(amount: float) -> void:
+	pass # Replace with function body.

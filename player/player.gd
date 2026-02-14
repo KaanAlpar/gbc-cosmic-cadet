@@ -97,3 +97,9 @@ func _on_shoot_cooldown_timeout() -> void:
 		shoot()
 	else:
 		is_shooting = false
+
+func _on_hit_box_died() -> void:
+	queue_free()
+
+func _on_hit_box_took_damage(amount: float) -> void:
+	pass # Replace with function body.
