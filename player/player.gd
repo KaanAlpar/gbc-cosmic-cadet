@@ -6,6 +6,7 @@ extends CharacterBody2D
 @onready var muzzle_left: Marker2D = $MuzzleLeft
 @onready var shoot_cooldown: Timer = $ShootCooldown
 @onready var hit_box: HitBox = $HitBox
+@onready var animation_player_2: AnimationPlayer = $AnimationPlayer2
 
 var speed := 100.0
 var slow_down_delta := 10.0
@@ -105,3 +106,7 @@ func _on_hit_box_died() -> void:
 
 func _on_hit_box_took_damage(_amount: float) -> void:
 	hit_box.turn_invincible(invincibility_duration)
+	animation_player_2.play("hurt")
+
+func _on_hit_box_invincibility_ended() -> void:
+	animation_player_2.stop()

@@ -4,6 +4,8 @@ class_name HitBox
 signal died
 signal took_damage(amount: float)
 
+signal invincibility_ended
+
 @onready var invincibility_timer: Timer = $InvincibilityTimer
 
 @export var max_hp = 100.0
@@ -34,8 +36,7 @@ func turn_invincible(seconds: float) -> void:
 		is_invincible = true
 		invincibility_timer.wait_time = seconds
 		invincibility_timer.start()
-		print("Going invincible for " + str(seconds) + " seconds.")
 
 func _on_invincibility_timer_timeout() -> void:
 	is_invincible = false
-	print("Invincibility over!")
+	invincibility_ended.emit()
