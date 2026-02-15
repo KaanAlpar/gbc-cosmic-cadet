@@ -27,7 +27,8 @@ func _physics_process(delta: float) -> void:
 	sprite_2d.flip_h = direction > 0.0
 
 func _on_hit_box_died() -> void:
+	Instancer.instance_scene_to_level(Instancer.explosion_effect_scene, global_position)
 	queue_free()
 
 func _on_hit_box_took_damage(amount: float) -> void:
-	print("Enemy took damage!")
+	pass
