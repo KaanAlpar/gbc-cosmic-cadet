@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://c30h34dcufa4b" path="res://levels/tileset.tres" id="2_gmgay"]
 [ext_resource type="PackedScene" uid="uid://cjfrtsk4vmto6" path="res://player/player.tscn" id="2_x25rp"]
 [ext_resource type="PackedScene" uid="uid://ck3x24mg031wv" path="res://enemy/walking_enemy.tscn" id="4_w7r7j"]
+[ext_resource type="PackedScene" uid="uid://dmp8ubjgucfq4" path="res://other/game_camera.tscn" id="5_o6mel"]
 
 [node name="TestLevel" type="Node2D" unique_id=230457914]
 script = ExtResource("1_x25rp")
@@ -18,11 +19,13 @@ tile_map_data = PackedByteArray("AAD8/wwAAAABAAQAAAD8/w0AAAABAAUAAAD9/wwAAAADAAQ
 tile_set = ExtResource("2_gmgay")
 metadata/_edit_lock_ = true
 
-[node name="Player" parent="." unique_id=1836243147 instance=ExtResource("2_x25rp")]
-position = Vector2(174, 182)
-
 [node name="WalkingEnemy" parent="." unique_id=2070644358 instance=ExtResource("4_w7r7j")]
 position = Vector2(316, 128)
 
 [node name="WalkingEnemy2" parent="." unique_id=452988848 instance=ExtResource("4_w7r7j")]
-position = Vector2(339, 192)
+position = Vector2(463, 192)
+
+[node name="Player" parent="." unique_id=1836243147 instance=ExtResource("2_x25rp")]
+position = Vector2(174, 182)
+
+[node name="GameCamera" parent="." unique_id=1180466288 instance=ExtResource("5_o6mel")]

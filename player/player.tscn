@@ -346,11 +346,6 @@ visible = false
 position = Vector2(0, -14.5)
 shape = SubResource("RectangleShape2D_qjkh3")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1298146448]
-limit_left = -112
-limit_right = 623
-limit_bottom = 230
-
 [node name="MuzzleRight" type="Marker2D" parent="." unique_id=201787805]
 position = Vector2(21, -17)
 
@@ -366,6 +361,8 @@ max_hp = 50.0
 visible = false
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_boad6")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=491927414]
 
 [connection signal="timeout" from="ShootCooldown" to="." method="_on_shoot_cooldown_timeout"]
 [connection signal="died" from="HitBox" to="." method="_on_hit_box_died"]

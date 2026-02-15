@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -7,6 +8,7 @@ extends CharacterBody2D
 @onready var shoot_cooldown: Timer = $ShootCooldown
 @onready var hit_box: HitBox = $HitBox
 @onready var animation_player_2: AnimationPlayer = $AnimationPlayer2
+@onready var remote_transform_2d: RemoteTransform2D = $RemoteTransform2D
 
 var speed := 100.0
 var slow_down_delta := 10.0
@@ -102,6 +104,7 @@ func _on_shoot_cooldown_timeout() -> void:
 		is_shooting = false
 
 func _on_hit_box_died() -> void:
+	Instancer.instance_scene_to_level(Instancer.big_explosion_effect_scene, global_position)
 	queue_free()
 
 func _on_hit_box_took_damage(_amount: float) -> void:
