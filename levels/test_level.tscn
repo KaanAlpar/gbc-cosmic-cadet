@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cjfrtsk4vmto6" path="res://player/player.tscn" id="2_x25rp"]
 [ext_resource type="PackedScene" uid="uid://ck3x24mg031wv" path="res://enemy/walking_enemy.tscn" id="4_w7r7j"]
 [ext_resource type="PackedScene" uid="uid://dmp8ubjgucfq4" path="res://other/game_camera.tscn" id="5_o6mel"]
+[ext_resource type="PackedScene" uid="uid://c8at2pmpjlie0" path="res://enemy/flying_enemy.tscn" id="7_ur00s"]
 
 [node name="TestLevel" type="Node2D" unique_id=230457914]
 script = ExtResource("1_x25rp")
@@ -32,6 +33,9 @@ position = Vector2(316, 128)
 position = Vector2(463, 192)
 
 [node name="Player" parent="." unique_id=1836243147 instance=ExtResource("2_x25rp")]
-position = Vector2(174, 182)
+position = Vector2(117, 192)
 
 [node name="GameCamera" parent="." unique_id=1180466288 instance=ExtResource("5_o6mel")]
+
+[node name="FlyingEnemy" parent="." unique_id=275183967 instance=ExtResource("7_ur00s")]
+position = Vector2(188, 182)
