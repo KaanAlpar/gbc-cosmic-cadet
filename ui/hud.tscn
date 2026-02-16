@@ -34,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_rbyyf")
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=209235467]
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=209235467]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 5.0

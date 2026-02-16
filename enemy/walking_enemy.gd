@@ -30,5 +30,5 @@ func _on_hit_box_died() -> void:
 	Instancer.instance_scene_to_level(Instancer.explosion_effect_scene, global_position)
 	queue_free()
 
-func _on_hit_box_took_damage(amount: float) -> void:
+func _on_hit_box_took_damage(_amount: float) -> void:
 	pass
