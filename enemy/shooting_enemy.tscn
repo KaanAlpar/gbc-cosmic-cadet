@@ -84,6 +84,20 @@ tracks/2/keys = {
 "update": 1,
 "values": [0, 1, 0, 1, 0, 1, 2, 3]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1gn5t"]
 _data = {
@@ -107,6 +121,10 @@ script = ExtResource("1_y6b3x")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1027868791]
 libraries/ = SubResource("AnimationLibrary_1gn5t")
 autoplay = &"shoot"
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=389822266]
+wait_time = 2.0
+autostart = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=868865619]
 position = Vector2(0, -16)
@@ -135,6 +153,13 @@ one_shot = false
 position = Vector2(0, -11)
 shape = SubResource("RectangleShape2D_p0yy5")
 
+[node name="MuzzleRight" type="Marker2D" parent="." unique_id=184882688]
+position = Vector2(18, -10)
+
+[node name="MuzzleLeft" type="Marker2D" parent="." unique_id=652161421]
+position = Vector2(-18, -10)
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
 [connection signal="died" from="HitBox" to="." method="_on_hit_box_died"]
 [connection signal="took_damage" from="HitBox" to="." method="_on_hit_box_took_damage"]
 

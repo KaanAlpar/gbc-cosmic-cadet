@@ -6,6 +6,7 @@ var explosion_effect_scene: PackedScene = preload("res://fx/explosion_effect.tsc
 var big_explosion_effect_scene: PackedScene = preload("res://fx/big_explosion_effect.tscn")
 
 var laser_scene: PackedScene = preload("res://combat/laser.tscn")
+var fireball_scene: PackedScene = preload("res://combat/fire_ball.tscn")
 
 func instance_scene_to_level(scene: PackedScene, pos: Vector2):
 	var instance = scene.instantiate()
