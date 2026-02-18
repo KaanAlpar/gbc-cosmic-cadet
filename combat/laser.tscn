@@ -124,7 +124,4 @@ collision_mask = 33
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_q3tby")
 
-[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]
-[connection signal="damage_applied" from="HurtBox" to="." method="_on_hurt_box_damage_applied"]
-
 [editable path="HurtBox"]

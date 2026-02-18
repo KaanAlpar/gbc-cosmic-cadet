@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://m6v3og1b56la"]
+
+[ext_resource type="Script" uid="uid://bcqr54qelu3mj" path="res://combat/projectile.gd" id="1_id5fb"]
+[ext_resource type="Texture2D" uid="uid://diersvm8ego1b" path="res://assets/textures/enemies/lizard/fireball.png" id="2_7xy18"]
+[ext_resource type="PackedScene" uid="uid://b8x8t55ni8e3e" path="res://combat/hurt_box.tscn" id="3_7nx01"]
+
+[sub_resource type="Animation" id="Animation_7nx01"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_7xy18")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_7xy18"]
+resource_name = "default"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_7xy18")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7nx01"]
+_data = {
+&"RESET": SubResource("Animation_7nx01"),
+&"default": SubResource("Animation_7xy18")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7xy18"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7nx01"]
+radius = 5.0990195
+
+[node name="FireBall" type="CharacterBody2D" unique_id=1130215984]
+collision_layer = 4
+script = ExtResource("1_id5fb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1307846455]
+libraries/ = SubResource("AnimationLibrary_7nx01")
+autoplay = &"default"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=547302827]
+texture = ExtResource("2_7xy18")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=419530160]
+shape = SubResource("CircleShape2D_7xy18")
+
+[node name="HurtBox" parent="." unique_id=961741074 instance=ExtResource("3_7nx01")]
+collision_layer = 128
+collision_mask = 17
+
+[node name="CollisionShape2D" parent="HurtBox" index="0" unique_id=38443320]
+shape = SubResource("CircleShape2D_7nx01")
+
+[editable path="HurtBox"]

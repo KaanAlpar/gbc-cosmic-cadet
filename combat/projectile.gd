@@ -1,13 +1,15 @@
 extends CharacterBody2D
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var hurt_box: Area2D = $HurtBox
 
 var speed := 100.0
 var direction := Vector2.ZERO
 var delete_time := 3.0
 
 func _ready() -> void:
-	pass
+	hurt_box.damage_applied.connect(_on_hurt_box_damage_applied)
+	hurt_box.body_entered.connect(_on_hurt_box_body_entered)
 
 func _physics_process(_delta: float) -> void:
 	velocity = direction * speed

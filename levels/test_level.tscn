@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://ck3x24mg031wv" path="res://enemy/walking_enemy.tscn" id="4_w7r7j"]
 [ext_resource type="PackedScene" uid="uid://dmp8ubjgucfq4" path="res://other/game_camera.tscn" id="5_o6mel"]
 [ext_resource type="PackedScene" uid="uid://c8at2pmpjlie0" path="res://enemy/flying_enemy.tscn" id="7_ur00s"]
+[ext_resource type="PackedScene" uid="uid://qtdj61fbdgf4" path="res://enemy/shooting_enemy.tscn" id="8_wndkh"]
+[ext_resource type="PackedScene" uid="uid://m6v3og1b56la" path="res://combat/fire_ball.tscn" id="9_ly3hx"]
 
 [node name="TestLevel" type="Node2D" unique_id=230457914]
 script = ExtResource("1_x25rp")
@@ -38,10 +40,17 @@ position = Vector2(117, 192)
 [node name="GameCamera" parent="." unique_id=1180466288 instance=ExtResource("5_o6mel")]
 
 [node name="FlyingEnemy" parent="." unique_id=275183967 instance=ExtResource("7_ur00s")]
-position = Vector2(199, 190)
+position = Vector2(403, 170)
 
 [node name="EndPosition" parent="FlyingEnemy" index="5" unique_id=1966575650]
 position = Vector2(1, -95)
+
+[node name="ShootingEnemy" parent="." unique_id=410286225 instance=ExtResource("8_wndkh")]
+position = Vector2(205, 192)
+is_facing_left = false
+
+[node name="FireBall" parent="." unique_id=1130215984 instance=ExtResource("9_ly3hx")]
+position = Vector2(158, 172)
 
 [editable path="FlyingEnemy"]
 [editable path="FlyingEnemy/HitBox"]
