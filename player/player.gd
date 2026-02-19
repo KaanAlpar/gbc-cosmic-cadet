@@ -119,4 +119,12 @@ func _on_hit_box_invincibility_ended() -> void:
 	animation_player_2.stop()
 
 func collect_item(item_name: String) -> void:
-	print("Picked up " + item_name + "!")
+	match item_name:
+		"gun_item":
+			print("Picked up the gun!")
+		"double_jump_item":
+			print("Picked up double jump!")
+		"health_pack_item":
+			var heal_amount := 10.0
+			hit_box.heal(heal_amount)
+			hp_changed.emit(hit_box.max_hp, hit_box.hit_points)

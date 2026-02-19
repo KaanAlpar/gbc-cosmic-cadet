@@ -40,3 +40,9 @@ func turn_invincible(seconds: float) -> void:
 func _on_invincibility_timer_timeout() -> void:
 	is_invincible = false
 	invincibility_ended.emit()
+
+func heal(amount: float) -> void:
+	if amount > 0.0:
+		hit_points += amount
+		if hit_points > max_hp:
+			hit_points = max_hp
