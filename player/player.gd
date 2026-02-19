@@ -25,8 +25,11 @@ var can_shoot := true
 var laser_speed := 300.0
 var invincibility_duration := 3.0
 
+var is_gun_unlocked := false
+var is_double_jump_unlocked := false
+
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("shoot"):
+	if Input.is_action_just_pressed("shoot") && is_gun_unlocked:
 		if !is_shooting && is_on_floor() && can_shoot:
 			is_shooting = true
 			animation_player.play("shoot")
@@ -38,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump"):
 		if is_on_floor():
 			jump(jump_velocity)
-		elif can_double_jump:
+		elif is_double_jump_unlocked && can_double_jump:
 			jump(double_jump_velocity)
 			can_double_jump = false
 	
@@ -61,8 +64,9 @@ func _physics_process(delta: float) -> void:
 	if !was_on_floor && is_on_floor():
 		Instancer.instance_scene_to_level(Instancer.dust_effect_scene, global_position)
 	
-	if is_on_floor() && !can_double_jump:
-		can_double_jump = true
+	if is_double_jump_unlocked:
+		if is_on_floor() && !can_double_jump:
+			can_double_jump = true
 	
 	if is_moving:
 		is_facing_left = direction < 0.0
@@ -121,10 +125,11 @@ func _on_hit_box_invincibility_ended() -> void:
 func collect_item(item_name: String) -> void:
 	match item_name:
 		"gun_item":
-			print("Picked up the gun!")
+			is_gun_unlocked = true
 		"double_jump_item":
-			print("Picked up double jump!")
+			is_double_jump_unlocked = true
 		"health_pack_item":
 			var heal_amount := 10.0
 			hit_box.heal(heal_amount)
 			hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
+		
