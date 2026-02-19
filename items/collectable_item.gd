@@ -8,4 +8,5 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		body.collect_item(item_name)
+		Instancer.instance_scene_to_level(Instancer.item_pickup_effect_scene, global_position)
 		queue_free()
