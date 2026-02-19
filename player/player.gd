@@ -117,3 +117,6 @@ func _on_hit_box_took_damage(_amount: float) -> void:
 
 func _on_hit_box_invincibility_ended() -> void:
 	animation_player_2.stop()
+
+func collect_item(item_name: String) -> void:
+	print("Picked up " + item_name + "!")

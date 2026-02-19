@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bacek2awcsrl3"]
+
+[ext_resource type="Script" uid="uid://ba1ed4a4ub7oh" path="res://items/collectable_item.gd" id="1_6fn66"]
+[ext_resource type="Texture2D" uid="uid://cq8epwfr07grg" path="res://assets/textures/props/crate.png" id="1_ngl4o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fn66"]
+size = Vector2(18, 16)
+
+[node name="GunItem" type="Area2D" unique_id=1530100590]
+collision_layer = 256
+collision_mask = 2
+script = ExtResource("1_6fn66")
+item_name = "gun_item"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=785251301]
+texture = ExtResource("1_ngl4o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1609645536]
+shape = SubResource("RectangleShape2D_6fn66")

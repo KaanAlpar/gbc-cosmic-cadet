@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://buxfh85o3mk4e"]
+
+[ext_resource type="Script" uid="uid://ba1ed4a4ub7oh" path="res://items/collectable_item.gd" id="1_14ht6"]
+[ext_resource type="Texture2D" uid="uid://0gaxgiua31ya" path="res://assets/textures/props/battery2.png" id="2_6o63x"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6o63x"]
+radius = 7.0
+height = 18.0
+
+[node name="HealthPackItem" type="Area2D" unique_id=886763182]
+collision_layer = 256
+collision_mask = 2
+script = ExtResource("1_14ht6")
+item_name = "health_pack_item"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=829079888]
+modulate = Color(0, 1, 0.116666794, 1)
+texture = ExtResource("2_6o63x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1632181908]
+shape = SubResource("CapsuleShape2D_6o63x")
