@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bfyfhlvecgi7x"]
+
+[ext_resource type="Texture2D" uid="uid://cww4kgcniuovk" path="res://assets/textures/props/floating-platform.png" id="1_n2rf7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2rf7"]
+size = Vector2(16, 23)
+
+[node name="Platform" type="StaticBody2D" unique_id=257098065]
+collision_mask = 130
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=405209781]
+texture = ExtResource("1_n2rf7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1705284004]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_n2rf7")
+one_way_collision = true
+one_way_collision_margin = 5.0
