@@ -46,3 +46,6 @@ func heal(amount: float) -> void:
 		hit_points += amount
 		if hit_points > max_hp:
 			hit_points = max_hp
+
+func die() -> void:
+	take_damage(hit_points)
