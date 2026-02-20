@@ -3,6 +3,7 @@ class_name Player
 
 signal hp_changed(max_hp: float, hp_left: float)
 signal item_collected(item_name: String)
+signal died
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -113,6 +114,7 @@ func _on_shoot_cooldown_timeout() -> void:
 func _on_hit_box_died() -> void:
 	Instancer.instance_scene_to_level(Instancer.big_explosion_effect_scene, global_position)
 	hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
+	died.emit()
 	queue_free()
 
 func _on_hit_box_took_damage(_amount: float) -> void:

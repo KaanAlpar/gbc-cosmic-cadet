@@ -15,6 +15,9 @@
 [node name="TestLevel" type="Node2D" unique_id=230457914]
 script = ExtResource("1_x25rp")
 
+[node name="RespawnTimer" type="Timer" parent="." unique_id=385494214]
+one_shot = true
+
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=433420627]
 
 [node name="HUD" parent="UILayer" unique_id=1191611679 instance=ExtResource("2_e7anx")]

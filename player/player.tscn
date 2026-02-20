@@ -354,7 +354,7 @@ position = Vector2(-21, -17)
 [node name="HitBox" parent="." unique_id=1226694863 instance=ExtResource("6_g6k8r")]
 collision_layer = 16
 collision_mask = 64
-max_hp = 50.0
+max_hp = 10.0
 
 [node name="CollisionShape2D" parent="HitBox" index="1" unique_id=1893963426]
 position = Vector2(0, -14)
