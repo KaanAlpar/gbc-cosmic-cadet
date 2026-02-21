@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://bg10bwsqm110o" path="res://levels/level.gd" id="1_n46q3"]
 [ext_resource type="PackedScene" uid="uid://cplkk86usmmnh" path="res://ui/hud.tscn" id="2_btoec"]
 [ext_resource type="TileSet" uid="uid://c30h34dcufa4b" path="res://levels/tileset.tres" id="3_gwceb"]
+[ext_resource type="PackedScene" uid="uid://cexumwoue164x" path="res://other/door.tscn" id="4_gwceb"]
 [ext_resource type="PackedScene" uid="uid://cjfrtsk4vmto6" path="res://player/player.tscn" id="4_l53as"]
 [ext_resource type="PackedScene" uid="uid://dmp8ubjgucfq4" path="res://other/game_camera.tscn" id="5_3sk1a"]
+[ext_resource type="PackedScene" uid="uid://u5p8f0vky1of" path="res://levels/level_2.tscn" id="5_l53as"]
 
 [node name="Level_1" type="Node2D" unique_id=230457914]
 script = ExtResource("1_n46q3")
@@ -30,6 +32,10 @@ metadata/_edit_lock_ = true
 [node name="Enemies" type="Node2D" parent="." unique_id=637213996]
 
 [node name="Objects" type="Node2D" parent="." unique_id=1247776800]
+
+[node name="Door" parent="Objects" unique_id=371606966 instance=ExtResource("4_gwceb")]
+position = Vector2(158, 192)
+next_level_scene = ExtResource("5_l53as")
 
 [node name="Player" parent="." unique_id=1836243147 instance=ExtResource("4_l53as")]
 position = Vector2(25, 181)

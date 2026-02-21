@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bg10bwsqm110o" path="res://levels/level.gd" id="1_20opy"]
 [ext_resource type="PackedScene" uid="uid://cplkk86usmmnh" path="res://ui/hud.tscn" id="2_8l0e1"]
 [ext_resource type="TileSet" uid="uid://c30h34dcufa4b" path="res://levels/tileset.tres" id="3_lfnxh"]
+[ext_resource type="PackedScene" uid="uid://cexumwoue164x" path="res://other/door.tscn" id="4_8l0e1"]
 [ext_resource type="PackedScene" uid="uid://cjfrtsk4vmto6" path="res://player/player.tscn" id="4_ofchu"]
 [ext_resource type="PackedScene" uid="uid://dmp8ubjgucfq4" path="res://other/game_camera.tscn" id="5_jq78i"]
 
@@ -30,6 +31,9 @@ metadata/_edit_lock_ = true
 [node name="Enemies" type="Node2D" parent="." unique_id=637213996]
 
 [node name="Objects" type="Node2D" parent="." unique_id=1247776800]
+
+[node name="Door" parent="Objects" unique_id=371606966 instance=ExtResource("4_8l0e1")]
+position = Vector2(149, 192)
 
 [node name="Player" parent="." unique_id=1836243147 instance=ExtResource("4_ofchu")]
 position = Vector2(25, 181)
