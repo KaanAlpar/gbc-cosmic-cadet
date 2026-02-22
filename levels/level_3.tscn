@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cexumwoue164x" path="res://other/door.tscn" id="4_8l0e1"]
 [ext_resource type="PackedScene" uid="uid://cjfrtsk4vmto6" path="res://player/player.tscn" id="4_ofchu"]
 [ext_resource type="PackedScene" uid="uid://dmp8ubjgucfq4" path="res://other/game_camera.tscn" id="5_jq78i"]
+[ext_resource type="PackedScene" uid="uid://dm8dj7yaq43y7" path="res://ui/win_screen.tscn" id="5_lfnxh"]
 
 [node name="Level_3" type="Node2D" unique_id=230457914]
 script = ExtResource("1_20opy")
@@ -34,6 +35,7 @@ metadata/_edit_lock_ = true
 
 [node name="Door" parent="Objects" unique_id=371606966 instance=ExtResource("4_8l0e1")]
 position = Vector2(149, 192)
+next_level_scene = ExtResource("5_lfnxh")
 
 [node name="Player" parent="." unique_id=1836243147 instance=ExtResource("4_ofchu")]
 position = Vector2(25, 181)
