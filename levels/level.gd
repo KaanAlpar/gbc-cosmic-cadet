@@ -15,6 +15,8 @@ func _ready() -> void:
 	hud.set_hb_values(player.hit_box.max_hp, player.hit_box.hit_points)
 	
 	respawn_timer.timeout.connect(_on_respawn_timer_timeout)
+	
+	Fader.fade_out(2.0)
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("quit"):
