@@ -5,4 +5,7 @@ extends Area2D
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		if next_level_scene != null:
+			
+			await Fader.fade_in()
+			
 			get_tree().change_scene_to_packed.call_deferred(next_level_scene)
