@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Instancer="*uid://drekr2rqf1xy"
 Fader="*uid://c1xv7qruusu0s"
+AudioPlayer="*uid://d6q2y8pfieec"
 
 [display]
 
