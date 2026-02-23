@@ -17,6 +17,7 @@ signal died
 var speed := 100.0
 var slow_down_delta := 10.0
 var is_facing_left := false
+var can_move := true
 
 var jump_velocity := -300.0
 var double_jump_velocity := -250.0
@@ -40,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	if !is_on_floor():
 		velocity += get_gravity() * delta
 	
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("jump") && can_move:
 		if is_on_floor():
 			jump(jump_velocity)
 		elif is_double_jump_unlocked && can_double_jump:
@@ -49,7 +50,7 @@ func _physics_process(delta: float) -> void:
 	
 	var direction := Input.get_axis("move_left", "move_right")
 	
-	if is_shooting:
+	if is_shooting || !can_move:
 		direction = 0.0
 	
 	var is_moving := (direction < 0.0) || (direction > 0.0)
@@ -137,3 +138,7 @@ func collect_item(item_name: String) -> void:
 			hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
 	
 	item_collected.emit(item_name)
+
+func immobilize() -> void:
+	can_move = false
+	hit_box.turn_invincible(99.0)
