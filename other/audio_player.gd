@@ -19,7 +19,8 @@ func _ready() -> void:
 func play_sfx(sfx_name: String) -> void:
 	var sfx_to_use = sounds[sfx_name]
 	
-	var sfx_player: AudioStreamPlayer = sfx_players.pick_random()
-	
-	sfx_player.stream = sfx_to_use
-	sfx_player.play()
+	for sfx_player: AudioStreamPlayer in sfx_players:
+		if !sfx_player.playing:
+			sfx_player.stream = sfx_to_use
+			sfx_player.play()
+			break
