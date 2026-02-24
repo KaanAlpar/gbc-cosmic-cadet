@@ -66,6 +66,7 @@ func _physics_process(delta: float) -> void:
 	
 	if !was_on_floor && is_on_floor():
 		Instancer.instance_scene_to_level(Instancer.dust_effect_scene, global_position)
+		AudioPlayer.play_sfx("land")
 	
 	if is_double_jump_unlocked:
 		if is_on_floor() && !can_double_jump:

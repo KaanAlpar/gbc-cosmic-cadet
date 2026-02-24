@@ -8,7 +8,6 @@ script = ExtResource("1_66hg0")
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=377025461]
 stream = ExtResource("2_mb21p")
-autoplay = true
 parameters/looping = true
 
 [node name="SFXPlayerContainer" type="Node" parent="." unique_id=29968763]
