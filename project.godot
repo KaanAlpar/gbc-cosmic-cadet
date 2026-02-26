@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Cosmic Cadet"
-run/main_scene="uid://bmrdngp1shdcj"
+run/main_scene="uid://jxqq34vyv0bh"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -25,6 +25,7 @@ AudioPlayer="*uid://d6q2y8pfieec"
 
 window/size/viewport_width=400
 window/size/viewport_height=225
+window/size/mode=3
 window/size/window_width_override=1200
 window/size/window_height_override=675
 window/stretch/mode="canvas_items"
